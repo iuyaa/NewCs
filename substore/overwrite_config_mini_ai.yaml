@@ -1,0 +1,156 @@
+# Sub-Store 文件管理 → 创建 mihomo 配置 → 选择组合订阅 → 脚本操作中引用本文件的 Raw 链接。
+# https://github.com/ACL4SSR/ACL4SSR/blob/master/Clash/config/ACL4SSR_Online_Mini_Ai.ini
+rule-providers:
+  LocalAreaNetwork:
+    type: http
+    behavior: classical
+    format: text
+    interval: 86400
+    url: "https://raw.githubusercontent.com/ACL4SSR/ACL4SSR/master/Clash/LocalAreaNetwork.list"
+    path: "./ruleset/acl4ssr-mini-ai/LocalAreaNetwork.list"
+  UnBan:
+    type: http
+    behavior: classical
+    format: text
+    interval: 86400
+    url: "https://raw.githubusercontent.com/ACL4SSR/ACL4SSR/master/Clash/UnBan.list"
+    path: "./ruleset/acl4ssr-mini-ai/UnBan.list"
+  BanAD:
+    type: http
+    behavior: classical
+    format: text
+    interval: 86400
+    url: "https://raw.githubusercontent.com/ACL4SSR/ACL4SSR/master/Clash/BanAD.list"
+    path: "./ruleset/acl4ssr-mini-ai/BanAD.list"
+  BanProgramAD:
+    type: http
+    behavior: classical
+    format: text
+    interval: 86400
+    url: "https://raw.githubusercontent.com/ACL4SSR/ACL4SSR/master/Clash/BanProgramAD.list"
+    path: "./ruleset/acl4ssr-mini-ai/BanProgramAD.list"
+  GoogleCN:
+    type: http
+    behavior: classical
+    format: text
+    interval: 86400
+    url: "https://raw.githubusercontent.com/ACL4SSR/ACL4SSR/master/Clash/GoogleCN.list"
+    path: "./ruleset/acl4ssr-mini-ai/GoogleCN.list"
+  SteamCN:
+    type: http
+    behavior: classical
+    format: text
+    interval: 86400
+    url: "https://raw.githubusercontent.com/ACL4SSR/ACL4SSR/master/Clash/Ruleset/SteamCN.list"
+    path: "./ruleset/acl4ssr-mini-ai/SteamCN.list"
+  AI:
+    type: http
+    behavior: classical
+    format: text
+    interval: 86400
+    url: "https://raw.githubusercontent.com/ACL4SSR/ACL4SSR/master/Clash/Ruleset/AI.list"
+    path: "./ruleset/acl4ssr-mini-ai/AI.list"
+  OpenAi:
+    type: http
+    behavior: classical
+    format: text
+    interval: 86400
+    url: "https://raw.githubusercontent.com/ACL4SSR/ACL4SSR/master/Clash/Ruleset/OpenAi.list"
+    path: "./ruleset/acl4ssr-mini-ai/OpenAi.list"
+  Telegram:
+    type: http
+    behavior: classical
+    format: text
+    interval: 86400
+    url: "https://raw.githubusercontent.com/ACL4SSR/ACL4SSR/master/Clash/Telegram.list"
+    path: "./ruleset/acl4ssr-mini-ai/Telegram.list"
+  ProxyMedia:
+    type: http
+    behavior: classical
+    format: yaml
+    interval: 86400
+    url: "https://raw.githubusercontent.com/ACL4SSR/ACL4SSR/master/Clash/Providers/ProxyMedia.yaml"
+    path: "./ruleset/acl4ssr-mini-ai/ProxyMedia.yaml"
+  ProxyLite:
+    type: http
+    behavior: classical
+    format: text
+    interval: 86400
+    url: "https://raw.githubusercontent.com/ACL4SSR/ACL4SSR/master/Clash/ProxyLite.list"
+    path: "./ruleset/acl4ssr-mini-ai/ProxyLite.list"
+  ChinaDomain:
+    type: http
+    behavior: classical
+    format: text
+    interval: 86400
+    url: "https://raw.githubusercontent.com/ACL4SSR/ACL4SSR/master/Clash/ChinaDomain.list"
+    path: "./ruleset/acl4ssr-mini-ai/ChinaDomain.list"
+  ChinaCompanyIp:
+    type: http
+    behavior: classical
+    format: text
+    interval: 86400
+    url: "https://raw.githubusercontent.com/ACL4SSR/ACL4SSR/master/Clash/ChinaCompanyIp.list"
+    path: "./ruleset/acl4ssr-mini-ai/ChinaCompanyIp.list"
+
+proxy-groups:
+  - name: "🚀 节点选择"
+    type: select
+    proxies:
+      - "♻️ 自动选择"
+      - DIRECT
+    include-all: true
+  - name: "♻️ 自动选择"
+    type: url-test
+    include-all: true
+    url: "http://www.gstatic.com/generate_204"
+    interval: 300
+    tolerance: 50
+  - name: "💬 Ai平台"
+    type: select
+    proxies:
+      - "🚀 节点选择"
+      - "🎯 全球直连"
+      - "♻️ 自动选择"
+    include-all: true
+  - name: "🎯 全球直连"
+    type: select
+    proxies:
+      - DIRECT
+      - "🚀 节点选择"
+      - "♻️ 自动选择"
+  - name: "🛑 全球拦截"
+    type: select
+    proxies:
+      - REJECT
+      - DIRECT
+  - name: "🐟 漏网之鱼"
+    type: select
+    proxies:
+      - "🚀 节点选择"
+      - "🎯 全球直连"
+      - "♻️ 自动选择"
+    include-all: true
+
+rules:
+  # 自定义规则放在需要覆盖的规则之前，例如
+  # - "DOMAIN-SUFFIX,example.com,💬 Ai平台"
+  - "RULE-SET,LocalAreaNetwork,🎯 全球直连"
+  - "RULE-SET,UnBan,🎯 全球直连"
+  - "RULE-SET,BanAD,🛑 全球拦截"
+  - "RULE-SET,BanProgramAD,🛑 全球拦截"
+  - "RULE-SET,GoogleCN,🎯 全球直连"
+  - "RULE-SET,SteamCN,🎯 全球直连"
+  - "RULE-SET,AI,💬 Ai平台"
+  - "RULE-SET,OpenAi,💬 Ai平台"
+  - "RULE-SET,Telegram,🚀 节点选择"
+  - "RULE-SET,ProxyMedia,🚀 节点选择"
+  # 官方 YAML 排除了不支持的 URL-REGEX，也省略了以下三条 Viu 进程规则。
+  - "PROCESS-NAME,com.viu.pad,🚀 节点选择"
+  - "PROCESS-NAME,com.viu.phone,🚀 节点选择"
+  - "PROCESS-NAME,com.vuclip.viu,🚀 节点选择"
+  - "RULE-SET,ProxyLite,🚀 节点选择"
+  - "RULE-SET,ChinaDomain,🎯 全球直连"
+  - "RULE-SET,ChinaCompanyIp,🎯 全球直连"
+  - "GEOIP,CN,🎯 全球直连"
+  - "MATCH,🐟 漏网之鱼"
