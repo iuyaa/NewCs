@@ -57,6 +57,13 @@ rule-providers:
     interval: 86400
     url: "https://raw.githubusercontent.com/ACL4SSR/ACL4SSR/master/Clash/Ruleset/OpenAi.list"
     path: "./ruleset/acl4ssr-mini-ai/OpenAi.list"
+  Apple:
+    type: http
+    behavior: classical
+    format: text
+    interval: 86400
+    url: "https://raw.githubusercontent.com/ACL4SSR/ACL4SSR/master/Clash/Apple.list"
+    path: "./ruleset/acl4ssr-mini-ai/Apple.list"
   Telegram:
     type: http
     behavior: classical
@@ -113,6 +120,13 @@ proxy-groups:
       - "🎯 全球直连"
       - "♻️ 自动选择"
     include-all: true
+  - name: "🍎 苹果服务"
+    type: select
+    proxies:
+      - "🎯 全球直连"
+      - "🚀 节点选择"
+      - "♻️ 自动选择"
+    include-all: true
   - name: "🎯 全球直连"
     type: select
     proxies:
@@ -143,6 +157,7 @@ rules:
   - "RULE-SET,SteamCN,🎯 全球直连"
   - "RULE-SET,AI,💬 Ai平台"
   - "RULE-SET,OpenAi,💬 Ai平台"
+  - "RULE-SET,Apple,🍎 苹果服务"
   - "RULE-SET,Telegram,🚀 节点选择"
   - "RULE-SET,ProxyMedia,🚀 节点选择"
   # 官方 YAML 排除了不支持的 URL-REGEX，也省略了以下三条 Viu 进程规则。
