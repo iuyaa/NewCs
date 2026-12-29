@@ -110,9 +110,19 @@ proxy-groups:
   - name: "♻️ 自动选择"
     type: url-test
     include-all: true
+    exclude-filter: "(?i)jiarui"
     url: "http://www.gstatic.com/generate_204"
     interval: 300
     tolerance: 50
+  - name: "🧮 JIARUI"
+    type: url-test
+    url: "http://172.20.10.153:8080/generate_204"
+    interval: 30
+    tolerance: 0
+    proxies:
+      - "🎯 全球直连"
+    include-all: true
+    filter: "(?i)jiarui"
   - name: "💬 Ai平台"
     type: select
     proxies:
@@ -149,6 +159,16 @@ proxy-groups:
 rules:
   # 自定义规则放在需要覆盖的规则之前，例如
   # - "DOMAIN-SUFFIX,example.com,💬 Ai平台"
+  # JIARUI 的内网段需优先于 LocalAreaNetwork 匹配。
+  - "DOMAIN,am-8vbpj287t80nr19an85480o.zhangbei.ads.aliyuncs.com,🧮 JIARUI"
+  - "DOMAIN,rm-8vbbbxr1kn2916v3p9o.mysql.zhangbei.rds.aliyuncs.com,🧮 JIARUI"
+  - "DOMAIN,rm-8vbc1mbb3x8m2i3bupo.mysql.zhangbei.rds.aliyuncs.com,🧮 JIARUI"
+  - "IP-CIDR,47.92.28.115/32,🧮 JIARUI"  # DataWorks
+  - "IP-CIDR,8.144.213.247/32,🧮 JIARUI"  # ABI
+  - "IP-CIDR,121.89.61.252/32,🧮 JIARUI"  # eHR-db
+  - "IP-CIDR,8.142.92.223/32,🧮 JIARUI"  # CDP
+  - "IP-CIDR,172.20.0.0/16,🧮 JIARUI"
+  - "IP-CIDR,192.168.20.0/23,🧮 JIARUI"
   - "RULE-SET,LocalAreaNetwork,🎯 全球直连"
   - "RULE-SET,UnBan,🎯 全球直连"
   - "RULE-SET,BanAD,🛑 全球拦截"
